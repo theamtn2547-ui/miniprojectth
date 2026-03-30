@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จองคิว — บ้านปายไม้ คาเฟ่</title>
+  <meta name="description" content="จองคิวรถจิ้ปไว้รอได้เลย">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">บ้าน<span>ปายไม้</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="drip.html">ขั้นตอนดริปกาแฟ</a></li>
+        <li><a href="booking.html">จองคิว</a></li>
+        <li><a href="map.html">แผนที่</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="เมนู">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero"
+    style="background-image:url('https://lh3.googleusercontent.com/gps-cs-s/AHVAweoV8zejKKY9jKimHFffGQrxE8FY04hD9Slqa3KDjAurFJ8vapZozhgKREY9LBlOM7HRRjeWjmcHnjenJnoNkxEiiRStfdVhn_qAz8yzv-GixDx_FKcH3jIBnY3jL-HpGLTh9yiBlw=s1360-w1360-h1020-rw');min-height:45vh">
+    <div class="hero-content">
+      <h1>จองคิวรถจิ้บ</h1>
+      <p>จองคิวรถจิ้บไว้รอได้เลย</p>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section">
+    <div class="container">
+      <div class="booking-wrapper">
+
+        <!-- Form -->
+        <div class="form-card fade-up">
+          <h2 class="section-title" style="text-align:left">กรอกข้อมูล</h2>
+          <form id="booking-form">
+            <div class="form-group">
+              <label for="bk_name">ชื่อ-นามสกุล</label>
+              <input type="text" name="bk_name" id="bk_name" placeholder="เช่น สมชาย ใจดี" required>
+            </div>
+            <div class="form-group">
+              <label for="bk_phone">เบอร์โทรศัพท์</label>
+              <input type="tel" name="bk_phone" id="bk_phone" placeholder="เช่น 098-765-4321" pattern="[0-9\-]{9,13}"
+                required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bk_date">วันที่</label>
+                <input type="date" name="bk_date" id="bk_date" required>
+              </div>
+              <div class="form-group">
+                <label for="bk_time">เวลา</label>
+                <select name="bk_time" id="bk_time" required>
+                  <option value="">— เลือกเวลา —</option>
+                  <option value="08:00">08:00</option>
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="12:00">12:00</option>
+                  <option value="13:00">13:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bk_guests">จำนวนคน</label>
+              <select name="bk_guests" id="bk_guests" required>
+                <option value="">— เลือกจำนวน —</option>
+                <option value="1">1 คน</option>
+                <option value="2">2 คน</option>
+                <option value="3">3 คน</option>
+                <option value="4">4 คน</option>
+                <option value="5">5 คน</option>
+                <option value="6">6 คน</option>
+                <option value="7-10">7-10 คน</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">จองคิวเลย</button>
+          </form>
+        </div>
+
+        <!-- Booking List -->
+        <div class="booking-list-card fade-up">
+          <h2 class="section-title" style="text-align:left">รายการจองของคุณ</h2>
+          <div id="booking-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Cancel Modal -->
+  <div class="modal-overlay" id="cancel-modal">
+    <div class="modal">
+      <h3>ยืนยันการยกเลิก</h3>
+      <p>คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการจองนี้?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeCancelModal()">ไม่ ปิดไป</button>
+        <button class="btn btn-danger" onclick="confirmCancel()">ยกเลิกเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>บ้านปายไม้</h4>
+          <p>คาเฟ่สไตล์วินเทจท่ามกลางธรรมชาติ<br>พร้อมประสบการณ์สุดพิเศษ</p>
+        </div>
+        <div>
+          <h4>ลิงก์</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="drip.html">ขั้นตอนดริปกาแฟ</a></li>
+            <li><a href="booking.html">จองคิว</a></li>
+            <li><a href="map.html">แผนที่</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ติดต่อ</h4>
+          <p>📍 69 หมู่ที่ 7 หาดโนนทัน(บ้านภูคำเบ้า)ถ.ริม ตำบล เขื่อนอุบลรัตน์ อำเภอ อุบลรัตน์ ขอนแก่น 40250<br>📞
+            065-738-7980<br>🕐 เปิดทุกวัน 08:00–18:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 บ้านปายไม้ คาเฟ่ — All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/booking.js"></script>
+</body>
+
+</html>
